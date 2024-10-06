@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "tasksch"
+version = "0.1.0"
+description = "Windows Task Scheduler Library"
+authors = ["Mark Gemmill <mark@markgemmill.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pywin32 = "^307"
+
+[tool.poetry.scripts]
+tsksch_tst = 'tsksch_tst.py'
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.dover]
+versioned_files = [
+    "pyproject.toml"
+]
