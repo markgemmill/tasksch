@@ -1,5 +1,6 @@
+from datetime import datetime
 import typing as t
-from .com import ComObject, ComField
+from .com import ComObject, ComField, DateTimeComField, EnumComField
 from enum import Enum
 
 
@@ -45,10 +46,10 @@ class TaskTrigger(ComObject):
     """
 
     id: str = ComField("Id")
-    type: TriggerType = ComField("Type", TriggerType)
+    type: TriggerType = EnumComField("Type", TriggerType)
     enabled: bool = ComField("Enabled")
-    start_boundary: str = ComField("startBoundary")
-    end_boundary: str = ComField("EndBoundary")
+    start_boundary: datetime = DateTimeComField("StartBoundary")
+    end_boundary: datetime = DateTimeComField("EndBoundary")
     execution_time_limit: str = ComField("ExecutionTimeLimit")
     repetition: RepetitionPattern = ComField("Repetition", RepetitionPattern)
 
@@ -94,6 +95,9 @@ class TaskTriggerCollection(ComObject):
     """
 
     count: int = ComField("Count")
+
+    def create_daily_trigger(self) -> DailyTaskTrigger:
+        return DailyTaskTrigger(self.com_object.Create(TriggerType.TASK_TRIGGER_DAILY.value))
 
     def __iter__(self) -> t.Generator[TaskTrigger, t.Any, t.Any]:
         for trigger in self.com_object:

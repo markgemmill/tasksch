@@ -1,5 +1,5 @@
 import typing as t
-from .com import ComObject, ComField
+from .com import ComObject, ComField, EnumComField
 from enum import Enum
 
 
@@ -37,8 +37,8 @@ class Principle(ComObject):
     display_name: str = ComField("DisplayName")
     group_id: str = ComField("GroupId")
     id: str = ComField("Id")
-    logon_type: TaskLogonType = ComField("LogonType", TaskLogonType)
-    run_level: TaskRunlevelType = ComField("RunLevel", TaskRunlevelType)
+    logon_type: TaskLogonType = EnumComField("LogonType", TaskLogonType)
+    run_level: TaskRunlevelType = EnumComField("RunLevel", TaskRunlevelType)
     user_id: str = ComField("UserId")
 
     def display(self):

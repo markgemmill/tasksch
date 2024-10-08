@@ -1,5 +1,5 @@
 import typing as t
-from .com import ComObject, ComField
+from .com import ComObject, ComField, EnumComField
 from enum import Enum
 
 
@@ -17,7 +17,7 @@ class Action(ComObject):
     """
 
     id: str = ComField("Id")
-    type: TaskActionType = ComField("Type", TaskActionType)
+    type: TaskActionType = EnumComField("Type", TaskActionType)
 
     def display(self):
         return [
@@ -62,3 +62,7 @@ class ActionCollection(ComObject):
         for action in self.com_object:
             action_type = ActionTypeFactory.get(action.Type, Action)
             yield action_type(action)
+
+    def create_exec_action(self) -> ExecAction:
+        return ExecAction(self.com_object.Create(TaskActionType.TASK_ACTION_EXEC.value))
+
