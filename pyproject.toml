@@ -17,7 +17,6 @@ classifiers = [
 python = ">=3.10,<4.0"
 pywin32 = "^307"
 dateparser = "^1.2.0"
-# rich = ">=11,<=13"
 
 [tool.poetry.group.dev.dependencies]
 rich = ">=11,<14"
