@@ -3,4 +3,3 @@ build
 dist
 workbench
 .DS_Store
-tasksch/cli

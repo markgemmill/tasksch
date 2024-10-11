@@ -65,4 +65,3 @@ class ActionCollection(ComObject):
 
     def create_exec_action(self) -> ExecAction:
         return ExecAction(self.com_object.Create(TaskActionType.TASK_ACTION_EXEC.value))
-

@@ -97,7 +97,9 @@ class TaskTriggerCollection(ComObject):
     count: int = ComField("Count")
 
     def create_daily_trigger(self) -> DailyTaskTrigger:
-        return DailyTaskTrigger(self.com_object.Create(TriggerType.TASK_TRIGGER_DAILY.value))
+        return DailyTaskTrigger(
+            self.com_object.Create(TriggerType.TASK_TRIGGER_DAILY.value)
+        )
 
     def __iter__(self) -> t.Generator[TaskTrigger, t.Any, t.Any]:
         for trigger in self.com_object:

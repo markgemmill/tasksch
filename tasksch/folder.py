@@ -1,14 +1,16 @@
 import typing as t
-from .com import ComObject, ComField 
+from .com import ComObject, ComField
 from .task import RegisteredTask, TaskDefinition
 from enum import Enum
 from .principle import TaskLogonType
 
+
 class TaskCreation(Enum):
     """
-    TASK_CREATION: https://learn.microsoft.com/en-us/windows/win32/api/taskschd/ne-taskschd-task_creation 
+    TASK_CREATION: https://learn.microsoft.com/en-us/windows/win32/api/taskschd/ne-taskschd-task_creation
 
     """
+
     TASK_VALIDATE_ONLY = 0x1
     TASK_CREATE = 0x2
     TASK_UPDATE = 0x4
@@ -18,6 +20,13 @@ class TaskCreation(Enum):
     TASK_IGNORE_REGISTRATION_TRIGGERS = 0x20
 
 
+class TaskFlags(Enum):
+    """
+    TASK_ENUM_FLAG: https://learn.microsoft.com/en-us/windows/win32/api/taskschd/ne-taskschd-task_enum_flags
+
+    """
+
+    TASK_ENUM_HIDDEN = 0x1
 
 
 class TaskFolder(ComObject):
@@ -62,22 +71,24 @@ class TaskFolder(ComObject):
         return TaskFolder(self.com_object.GetFolder(folder_path))
 
     def get_folders(self):
-        # return TaskFolderCollection(self.com_object.GetFolders(0))
         for folder in self.com_object.GetFolders(0):
             yield TaskFolder(folder)
 
-    def tasks(self):
-        for task in self.com_object.GetTasks(0):
+    def tasks(self, include_hidden=False):
+        flag = TaskFlags.TASK_ENUM_HIDDEN.value if include_hidden else 0
+        for task in self.com_object.GetTasks(flag):
             yield RegisteredTask(task)
 
-    def register_new_task_definition(self, task: TaskDefinition, path: str, user_id: str, password: str):
+    def register_new_task_definition(
+        self, task: TaskDefinition, path: str, user_id: str, password: str
+    ):
         self.com_object.RegisterTaskDefinition(
-            path, 
-            task.com_object, 
-            TaskCreation.TASK_CREATE.value, 
-            user_id, 
-            password, 
-            TaskLogonType.TASK_LOGON_NONE.value, 
+            path,
+            task.com_object,
+            TaskCreation.TASK_CREATE.value,
+            user_id,
+            password,
+            TaskLogonType.TASK_LOGON_NONE.value,
         )
 
     def walk(self) -> t.Generator["TaskFolder", None, None]:

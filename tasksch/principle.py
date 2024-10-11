@@ -1,4 +1,3 @@
-import typing as t
 from .com import ComObject, ComField, EnumComField
 from enum import Enum
 
@@ -40,6 +39,10 @@ class Principle(ComObject):
     logon_type: TaskLogonType = EnumComField("LogonType", TaskLogonType)
     run_level: TaskRunlevelType = EnumComField("RunLevel", TaskRunlevelType)
     user_id: str = ComField("UserId")
+
+    @property
+    def run_with_highest_privileges(self):
+        return self.run_level == TaskRunlevelType.TASK_RUNLEVEL_HIGHEST
 
     def display(self):
         return [

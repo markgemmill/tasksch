@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "tasksch"
-version = "0.1.1"
+version = "0.2.0"
 description = "Python pywin32 Windows Task Scheduler wrapper"
 authors = ["Mark Gemmill <dev@markgemmill.com>"]
 homepage = "https://github.com/markgemmill/tasksch"
@@ -16,14 +16,15 @@ classifiers = [
 [tool.poetry.dependencies]
 python = ">=3.10,<4.0"
 pywin32 = "^307"
-dateparser = "^1.2.0"
-
-[tool.poetry.group.dev.dependencies]
-rich = ">=11,<14"
+python-dateutil = "^2.9.0.post0"
+rich = "^13.9.2"
 
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+tasksch = "tasksch.cli.main:run"
 
 [tool.dover]
 versioned_files = [

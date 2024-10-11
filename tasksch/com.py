@@ -15,7 +15,6 @@ Instance = t.TypeVar("Instance")
 
 
 class ComField(t.Generic[Instance]):
-
     _com_field: str
     _com_type: t.Any
 
@@ -36,7 +35,9 @@ class ComField(t.Generic[Instance]):
 
     def __set__(self, obj: ComObject, value: t.Any):
         if isinstance(value, (ComObject, ComField)):
-            raise Exception("Attempting to set a com value with a Com Object. Primitive values only.")
+            raise Exception(
+                "Attempting to set a com value with a Com Object. Primitive values only."
+            )
         type_okay = self._assert_type(value)
         if type_okay:
             setattr(obj.com_object, self._com_field, value)
@@ -52,7 +53,9 @@ def get_local_tz():
 
 
 def local_datetime(year, month, day, hour=0, minute=0) -> datetime:
-    return datetime(year=year, month=month, day=day, hour=hour, minute=minute, tzinfo=get_local_tz())
+    return datetime(
+        year=year, month=month, day=day, hour=hour, minute=minute, tzinfo=get_local_tz()
+    )
 
 
 class DateTimeComField(t.Generic[Instance]):
@@ -60,6 +63,7 @@ class DateTimeComField(t.Generic[Instance]):
     Required date time format: 2010-10-14T17:00:00-07:00
 
     """
+
     _com_field: str
     _date_fmt = "%Y-%m-%dT%H:%M:%S"
     _zone_fmt = "%z"
@@ -70,7 +74,7 @@ class DateTimeComField(t.Generic[Instance]):
     def __get__(self, instance: ComObject, owner: t.Type[Instance]):
         value = getattr(instance.com_object, self._com_field)
         if not value:
-            return datetime(1900, 1, 1) 
+            return datetime(1900, 1, 1)
         return parse(value)
 
     def __set__(self, obj: ComObject, value: datetime):
@@ -84,7 +88,6 @@ class DateTimeComField(t.Generic[Instance]):
             zone_format = zone_format[:3] + ":" + zone_format[3:]
             coerced_value = coerced_value + zone_format
         setattr(obj.com_object, self._com_field, coerced_value)
-
 
 
 class EnumComField(t.Generic[Instance]):
@@ -101,5 +104,7 @@ class EnumComField(t.Generic[Instance]):
 
     def __set__(self, obj: ComObject, value: Enum):
         if not isinstance(value, self._enum_type):
-            raise Exception("Attempting to set a com value with a Com Object. Expecting an Enum type.")
+            raise Exception(
+                "Attempting to set a com value with a Com Object. Expecting an Enum type."
+            )
         setattr(obj.com_object, self._com_field, value.value)
