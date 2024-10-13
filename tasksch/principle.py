@@ -1,4 +1,4 @@
-from .com import ComObject, ComField, EnumComField
+from .com import ComObject, ComField, EnumField
 from enum import Enum
 
 
@@ -36,8 +36,8 @@ class Principle(ComObject):
     display_name: str = ComField("DisplayName")
     group_id: str = ComField("GroupId")
     id: str = ComField("Id")
-    logon_type: TaskLogonType = EnumComField("LogonType", TaskLogonType)
-    run_level: TaskRunlevelType = EnumComField("RunLevel", TaskRunlevelType)
+    logon_type: TaskLogonType = EnumField("LogonType", TaskLogonType)
+    run_level: TaskRunlevelType = EnumField("RunLevel", TaskRunlevelType)
     user_id: str = ComField("UserId")
 
     @property

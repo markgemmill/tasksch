@@ -22,7 +22,7 @@ from .action import Action  # noqa
 from .action import TaskActionType  # noqa
 from .action import ExecAction  # noqa
 
-from .trigger import TaskTrigger  # noqa
-from .trigger import TriggerType  # noqa
-from .trigger import RepetitionPattern  # noqa
-from .trigger import DailyTaskTrigger  # noqa
+from .triggers import TaskTrigger  # noqa
+from .triggers import TriggerType  # noqa
+from .triggers import RepetitionPattern  # noqa
+from .triggers import DailyTrigger  # noqa

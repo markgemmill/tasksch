@@ -1,4 +1,4 @@
-from .com import ComObject, ComField, EnumComField
+from .com import ComObject, ComField, EnumField
 from enum import Enum
 
 
@@ -67,14 +67,14 @@ class TaskSettings(ComObject):
 
     allow_demand_start: bool = ComField("AllowDemandStart")
     allow_hard_terminate: bool = ComField("AllowHardTerminate")
-    compatibility: TaskCompatibility = EnumComField("Compatibility", TaskCompatibility)
+    compatibility: TaskCompatibility = EnumField("Compatibility", TaskCompatibility)
     delete_expired_task_after: str = ComField("DeleteExpiredTaskAfter")
     disallow_start_if_on_batteries: bool = ComField("DisallowStartIfOnBatteries")
     enabled: bool = ComField("Enabled")
     execution_time_limit: str = ComField("ExecutionTimeLimit")
     hidden: bool = ComField("Hidden")
     # idle_settings: str = ComField("IdleSettings")
-    multiple_instances: TaskInstancesPolicy = EnumComField(
+    multiple_instances: TaskInstancesPolicy = EnumField(
         "MultipleInstances", TaskInstancesPolicy
     )
     # network_settings: bool = ComField("NetworkSettings")

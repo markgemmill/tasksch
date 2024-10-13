@@ -1,6 +1,11 @@
 tasksch
 -------
 
+v0.3.0
+------
+- added Duration and DurationField types
+- renamed com fields from TypeComField to simply TypeField
+
 
 v0.2.0
 ------

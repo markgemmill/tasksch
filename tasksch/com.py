@@ -2,6 +2,7 @@ import typing as t
 from datetime import datetime
 from dateutil.parser import parse
 from enum import Enum
+from .duration import Duration
 
 
 class ComObject:
@@ -58,7 +59,7 @@ def local_datetime(year, month, day, hour=0, minute=0) -> datetime:
     )
 
 
-class DateTimeComField(t.Generic[Instance]):
+class DateTimeField(t.Generic[Instance]):
     """
     Required date time format: 2010-10-14T17:00:00-07:00
 
@@ -90,7 +91,7 @@ class DateTimeComField(t.Generic[Instance]):
         setattr(obj.com_object, self._com_field, coerced_value)
 
 
-class EnumComField(t.Generic[Instance]):
+class EnumField(t.Generic[Instance]):
     _com_field: str
     _enum_type: t.Type[Enum]
 
@@ -108,3 +109,21 @@ class EnumComField(t.Generic[Instance]):
                 "Attempting to set a com value with a Com Object. Expecting an Enum type."
             )
         setattr(obj.com_object, self._com_field, value.value)
+
+
+class DurationField(t.Generic[Instance]):
+    _com_field: str
+
+    def __init__(self, com_field: str):
+        self._com_field = com_field
+
+    def __get__(self, instance: ComObject, owner: t.Type[Instance]):
+        value = getattr(instance.com_object, self._com_field)
+        return Duration.from_notation(value)
+
+    def __set__(self, obj: ComObject, value: Duration):
+        if not isinstance(value, Duration):
+            raise Exception(
+                "Attempting to set a com value with a Com Object. Expecting an Duration type."
+            )
+        setattr(obj.com_object, self._com_field, value.to_notation())

@@ -1,5 +1,5 @@
 from .com import ComObject, ComField
-from .trigger import TaskTriggerCollection
+from .triggers import TaskTriggerCollection
 from .action import ActionCollection
 from .settings import TaskSettings
 from .principle import Principle
