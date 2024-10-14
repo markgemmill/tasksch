@@ -1,14 +1,10 @@
 import typing as t
-from rich.console import Console
-from rich.table import Table
 from tasksch import TaskService
 from tasksch import RegisteredTask
 from tasksch import Action
 from tasksch import TaskTrigger
 from .filter import create_filter
-
-
-console = Console()
+from .utils import console, Table
 
 
 class DisplayArgs(t.Protocol):

@@ -16,7 +16,6 @@ from .principle import TaskRunlevelType  # noqa
 from .settings import TaskSettings  # noqa
 from .settings import TaskCompatibility  # noqa
 from .settings import TaskInstancesPolicy  # noqa
-from .settings import duration  # noqa
 
 from .action import Action  # noqa
 from .action import TaskActionType  # noqa
@@ -26,3 +25,5 @@ from .triggers import TaskTrigger  # noqa
 from .triggers import TriggerType  # noqa
 from .triggers import RepetitionPattern  # noqa
 from .triggers import DailyTrigger  # noqa
+
+from .duration import Duration  # noqa

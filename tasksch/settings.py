@@ -1,4 +1,5 @@
-from .com import ComObject, ComField, EnumField
+from .com import ComObject, ComField, EnumField, DurationField
+from .duration import Duration
 from enum import Enum
 
 
@@ -29,36 +30,6 @@ class TaskInstancesPolicy(Enum):
     TASK_INSTANCES_STOP_EXISTING = 3
 
 
-# time limit format:
-# PnYnMnDTnHnMnS
-#  PT5M = 5 minutes
-#  pT0S = run indefinitely
-#  P3DT3H15M = 3 days, 3 hours and 15 minutes
-def duration(
-    years: int = None,
-    months: int = None,
-    days: int = None,
-    hours: int = None,
-    minutes: int = None,
-    seconds: int = None,
-) -> str:
-    content = ["P"]
-    if years and years > 0:
-        content.append(f"{years}Y")
-    if months and months > 0:
-        content.append(f"{months}M")
-    if days and days > 0:
-        content.append(f"{days}D")
-    content.append("T")
-    if hours and hours > 0:
-        content.append(f"{hours}H")
-    if minutes and minutes > 0:
-        content.append(f"{minutes}M")
-    if seconds:
-        content.append(f"{seconds}S")
-    return "".join(content)
-
-
 class TaskSettings(ComObject):
     """
     ITaskSettings: https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nn-taskschd-itasksettings
@@ -68,10 +39,10 @@ class TaskSettings(ComObject):
     allow_demand_start: bool = ComField("AllowDemandStart")
     allow_hard_terminate: bool = ComField("AllowHardTerminate")
     compatibility: TaskCompatibility = EnumField("Compatibility", TaskCompatibility)
-    delete_expired_task_after: str = ComField("DeleteExpiredTaskAfter")
+    delete_expired_task_after: str = DurationField("DeleteExpiredTaskAfter")
     disallow_start_if_on_batteries: bool = ComField("DisallowStartIfOnBatteries")
     enabled: bool = ComField("Enabled")
-    execution_time_limit: str = ComField("ExecutionTimeLimit")
+    execution_time_limit: str = DurationField("ExecutionTimeLimit")
     hidden: bool = ComField("Hidden")
     # idle_settings: str = ComField("IdleSettings")
     multiple_instances: TaskInstancesPolicy = EnumField(

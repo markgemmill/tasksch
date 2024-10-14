@@ -106,6 +106,8 @@ class Duration:
 
     @staticmethod
     def from_notation(src_txt: str) -> "Duration":
+        if not src_txt:
+            return Duration()
         if m := duration_rx.match(src_txt):
             kw = {}
             for key, value in m.groupdict().items():
@@ -117,10 +119,7 @@ class Duration:
             return Duration(**kw)
         raise TaskSchdError(f"'{src_txt}' is an invalid Duration format.")
 
-    def to_notation(self) -> str:
-        if self == INDEFINITE_DURATION:
-            return "PT0S"
-
+    def _period_notation(self) -> str:
         content = ["P"]
         if self.years and self.years > 0:
             content.append(f"{self.years}Y")
@@ -128,14 +127,33 @@ class Duration:
             content.append(f"{self.months}M")
         if self.days and self.days > 0:
             content.append(f"{self.days}D")
-        content.append("T")
+        return "".join(content)
+
+    def _time_notation(self) -> str:
+        content = ["T"]
         if self.hours and self.hours > 0:
             content.append(f"{self.hours}H")
         if self.minutes and self.minutes > 0:
             content.append(f"{self.minutes}M")
-        if self.seconds:
+        if self.seconds and self.seconds > 0:
             content.append(f"{self.seconds}S")
+        if len(content) > 1:
+            return "".join(content)
+        return ""
+
+
+    def to_notation(self) -> str:
+        if self == INDEFINITE_DURATION:
+            return "PT0S"
+
+        if self == EMPTY_DURATION:
+            return ""
+
+        content = []
+        content.append(self._period_notation())
+        content.append(self._time_notation())
         return "".join(content)
 
 
 INDEFINITE_DURATION = Duration(seconds=0)
+EMPTY_DURATION = Duration()

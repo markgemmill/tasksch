@@ -15,10 +15,11 @@ from .monthlydow import MonthlyDOWTrigger
 
 
 TriggerTypeFactory = {
+    # on a schedule triggers
+    TriggerType.TASK_TRIGGER_TIME: TimeTrigger,
     TriggerType.TASK_TRIGGER_DAILY: DailyTrigger,
     TriggerType.TASK_TRIGGER_WEEKLY: WeeklyTrigger,
     TriggerType.TASK_TRIGGER_MONTHLY: MonthlyTrigger,
-    TriggerType.TASK_TRIGGER_TIME: TimeTrigger,
     TriggerType.TASK_TRIGGER_MONTHLYDOW: MonthlyDOWTrigger,
     TriggerType.TASK_TRIGGER_LOGON: LogonTrigger,
     # TODO: these remaining types currently have less practical value to
@@ -42,7 +43,7 @@ def get_trigger_type_class(trigger_type: TriggerType):
             f"TriggerType {trigger_type.name} has no implementation. Returning base TaskTrigger type.",
             warnings.WarningMessage,
         )
-    return trigger_class 
+    return trigger_class
 
 
 class TaskTriggerCollection(ComObject):
@@ -55,9 +56,7 @@ class TaskTriggerCollection(ComObject):
 
     def create_trigger(self, trigger_type: TriggerType) -> TaskTrigger:
         trigger_class = get_trigger_type_class(trigger_type)
-        return trigger_class(
-            self.com_object.Create(trigger_type.value)
-        )
+        return trigger_class(self.com_object.Create(trigger_type.value))
 
     def create_daily_trigger(self) -> DailyTrigger:
         return DailyTrigger(

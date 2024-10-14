@@ -5,6 +5,8 @@ from enum import Enum
 from .duration import Duration
 
 
+EMPTY_DATETIME = datetime(1900, 1, 1)
+
 class ComObject:
     com_object: t.Any
 
@@ -75,10 +77,15 @@ class DateTimeField(t.Generic[Instance]):
     def __get__(self, instance: ComObject, owner: t.Type[Instance]):
         value = getattr(instance.com_object, self._com_field)
         if not value:
-            return datetime(1900, 1, 1)
+            print(f"Empty Date: {value} ({type(value)})")
+            return EMPTY_DATETIME 
         return parse(value)
 
     def __set__(self, obj: ComObject, value: datetime):
+        if not value:
+            setattr(obj.com_object, self._com_field, "")
+            return
+
         if not isinstance(value, datetime):
             raise Exception(
                 "Attempting to set a com value with a Com Object. Datetime values only."

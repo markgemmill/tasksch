@@ -1,11 +1,7 @@
-import typing as t
 from .base import TaskTrigger
-from .monthly import Month
 from ..duration import Duration
 from ..com import ComField, DurationField
-from ..errors import TaskSchdError
 from .const import months
-from .const.days import DAYS_OF_MONTH
 from .const import days
 from .const import week
 from .descriptors import BitwiseField
@@ -51,5 +47,5 @@ class MonthlyDOWTrigger(TaskTrigger):
     first_week: bool = BitwiseField("WeeksOfMonth", week.FIRST)
     second_week: bool = BitwiseField("WeeksOfMonth", week.SECOND)
     third_week: bool = BitwiseField("WeeksOfMonth", week.THIRD)
-    fourth_week: bool = BitwiseField("WeeksOfMonth", week.FORTH)
+    fourth_week: bool = BitwiseField("WeeksOfMonth", week.FOURTH)
     last_week: bool = BitwiseField("WeeksOfMonth", week.LAST)

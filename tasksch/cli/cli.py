@@ -1,10 +1,12 @@
 import argparse
 from .display_cmd import display_command
 from .list_cmd import list_command
+from .demos import demo_command
 
 
 def create_cli_parser() -> argparse.ArgumentParser:
     program = argparse.ArgumentParser(prog="tasksch")
+    program.set_defaults(func=lambda x: program.print_help())
     commands = program.add_subparsers()
 
     list_cmd = commands.add_parser("list")
@@ -22,5 +24,11 @@ def create_cli_parser() -> argparse.ArgumentParser:
     display_cmd.set_defaults(func=display_command)
     display_cmd.add_argument("--folder-filter")
     display_cmd.add_argument("--task-filter")
+
+    demo_cmd = commands.add_parser("demo")
+    demo_cmd.set_defaults(func=demo_command)
+    demo_cmd.add_argument("--time-trigger", action="store_true")
+    demo_cmd.add_argument("--refresh", action="store_true")
+    demo_cmd.add_argument("--suffix")
 
     return program

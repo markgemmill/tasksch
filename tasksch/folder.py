@@ -63,6 +63,19 @@ class TaskFolder(ComObject):
             )
         )
 
+    def has_folder(self, folder_name: str) -> bool:
+        """
+        Checks that the current folder has a sub-folder
+        that matches the given name.
+
+        `folder_name` is the name, not the path of the folder.
+
+        """
+        for sub_folder in self.get_folders():
+            if sub_folder.name == folder_name:
+                return True
+        return False
+
     def delete_folder(self, folder_name: str):
         # TODO: likely need to check the folder exists before deleting
         self.com_object.DeleteFolder(folder_name, 0)
@@ -90,6 +103,9 @@ class TaskFolder(ComObject):
             password,
             TaskLogonType.TASK_LOGON_NONE.value,
         )
+
+    def delete_task(self, task_name: str):
+        self.com_object.DeleteTask(task_name, 0)
 
     def walk(self) -> t.Generator["TaskFolder", None, None]:
         for child in self.get_folders():
