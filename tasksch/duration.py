@@ -141,7 +141,6 @@ class Duration:
             return "".join(content)
         return ""
 
-
     def to_notation(self) -> str:
         if self == INDEFINITE_DURATION:
             return "PT0S"

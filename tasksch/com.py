@@ -7,6 +7,7 @@ from .duration import Duration
 
 EMPTY_DATETIME = datetime(1900, 1, 1)
 
+
 class ComObject:
     com_object: t.Any
 
@@ -78,7 +79,7 @@ class DateTimeField(t.Generic[Instance]):
         value = getattr(instance.com_object, self._com_field)
         if not value:
             print(f"Empty Date: {value} ({type(value)})")
-            return EMPTY_DATETIME 
+            return EMPTY_DATETIME
         return parse(value)
 
     def __set__(self, obj: ComObject, value: datetime):

@@ -22,3 +22,17 @@ class WeeklyTrigger(TaskTrigger):
     friday: bool = BitwiseField("DaysOfWeek", days.FRI)
     saturday: bool = BitwiseField("DaysOfWeek", days.SAT)
     sunday: bool = BitwiseField("DaysOfWeek", days.SUN)
+
+    @property
+    def week_days(self) -> bool:
+        return all(
+            [self.monday, self.tuesday, self.wednesday, self.thursday, self.friday]
+        )
+
+    @week_days.setter
+    def week_days(self, value: bool):
+        self.monday = value
+        self.tuesday = value
+        self.wednesday = value
+        self.thursday = value
+        self.friday = value

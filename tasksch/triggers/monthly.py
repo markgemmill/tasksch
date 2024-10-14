@@ -32,6 +32,9 @@ class MonthlyTrigger(TaskTrigger):
     november: bool = BitwiseField("MonthsOfYear", months.NOV)
     december: bool = BitwiseField("MonthsOfYear", months.DEC)
 
+    def clear_months(self):
+        self.months_of_year = 0
+
     def add_days(self, *days: t.Tuple[int, ...]):
         added_days = 0
         for day in days:

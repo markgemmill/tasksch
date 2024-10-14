@@ -1,5 +1,4 @@
 from .com import ComObject, ComField, EnumField, DurationField
-from .duration import Duration
 from enum import Enum
 
 

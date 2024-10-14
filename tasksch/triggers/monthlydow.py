@@ -20,6 +20,9 @@ class MonthlyDOWTrigger(TaskTrigger):
     random_delay: Duration = DurationField("RandomDelay")
     run_on_last_day_of_month: bool = ComField("RunOnLastDayOfMonth")
 
+    def clear_months(self):
+        self.months_of_year = 0
+
     # get/set months of year
     january: bool = BitwiseField("MonthsOfYear", months.JAN)
     february: bool = BitwiseField("MonthsOfYear", months.FEB)
@@ -34,6 +37,9 @@ class MonthlyDOWTrigger(TaskTrigger):
     november: bool = BitwiseField("MonthsOfYear", months.NOV)
     december: bool = BitwiseField("MonthsOfYear", months.DEC)
 
+    def clear_dow(self):
+        self.days_of_week = 0
+
     # get/set days of week
     monday: bool = BitwiseField("DaysOfWeek", days.MON)
     tuesday: bool = BitwiseField("DaysOfWeek", days.TUE)
@@ -42,6 +48,9 @@ class MonthlyDOWTrigger(TaskTrigger):
     friday: bool = BitwiseField("DaysOfWeek", days.FRI)
     saturday: bool = BitwiseField("DaysOfWeek", days.SAT)
     sunday: bool = BitwiseField("DaysOfWeek", days.SUN)
+
+    def clear_weeks_of_month(self):
+        self.weeks_of_month = 0
 
     # get/set week of month
     first_week: bool = BitwiseField("WeeksOfMonth", week.FIRST)

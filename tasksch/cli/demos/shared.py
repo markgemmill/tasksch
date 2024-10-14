@@ -1,7 +1,14 @@
+import os
 import sys
 import getpass
+import typing as t
 from pathlib import Path
 from tasksch import TaskService
+from tasksch import TaskDefinition
+from tasksch import Duration
+from tasksch import TaskInstancesPolicy
+from tasksch import TaskCompatibility
+from tasksch import TaskRunlevelType
 from ..utils import console
 
 
@@ -27,7 +34,9 @@ class CurrentUser:
     pwd: str
 
     def __init__(self):
-        self.uid = getpass.getuser()
+        domain = os.environ["USERDOMAIN"]
+        uid = os.environ["USERNAME"]
+        self.uid = f"{domain}\\{uid}"
         self.pwd = ""
 
     def ask_password(self):
@@ -82,3 +91,54 @@ class DemoExecutable:
         program = "echo %DATE% %TIME%: %* >> tasksch_demo_execution_log.txt"
         if not self.exec_program.exists():
             self.exec_program.write_text(program)
+
+
+def set_task_registration(task: TaskDefinition, user: CurrentUser, demo_name: str):
+    task.registration_info.author = f"tasksch on behalf of {user.name}"
+    task.registration_info.description = f"tasksch {demo_name}"
+
+
+def set_task_exec_action(task: TaskDefinition, user: CurrentUser, demo_name: str):
+    exec = DemoExecutable(user)
+    exec.assert_output_dir()
+    exec.assert_exec_program()
+
+    new_action = task.actions.create_exec_action()
+    new_action.path = str(exec.exec_program)
+    new_action.working_directory = str(exec.output_dir)
+    new_action.arguments = demo_name
+
+
+def set_task_settings(task: TaskDefinition):
+    task.settings.allow_demand_start = True
+    task.settings.execution_time_limit = Duration(minutes=1)
+    task.settings.hidden = False
+    task.settings.multiple_instances = TaskInstancesPolicy.TASK_INSTANCES_IGNORE_NEW
+    task.settings.compatibility = TaskCompatibility.TASK_COMPATIBILITY_V2_4
+    # task.settings.delete_expired_task_after = Duration(days=5)
+
+
+def set_task_principal(task: TaskDefinition, user: CurrentUser, args: "DemoArgs"):
+    task.principal.user_id = user.name
+    task.principal.run_level = TaskRunlevelType.TASK_RUNLEVEL_HIGHEST
+    task.principal.state.set_logon_type(
+        args.set_logged_in_only, args.set_store_password
+    )
+    # task.principal.logon_type = TaskLogonType.TASK_LOGON_INTERACTIVE_TOKEN_OR_PASSWORD
+    # task.principal.logon_type = TaskLogonType.TASK_LOGON_INTERACTIVE_TOKEN
+    # task.principal.logon_type = TaskLogonType.TASK_LOGON_S4U
+    # task.principal.logon_type = TaskLogonType.TASK_LOGON_PASSWORD
+
+
+class DemoArgs(t.Protocol):
+    time_trigger: bool
+    daily_trigger: bool
+    weekly_trigger: bool
+    monthly_trigger: bool
+    monthlydow_trigger: bool
+    delete_all: bool
+    refresh: bool
+    suffix: str
+    current_user: CurrentUser
+    set_logged_in_only: bool
+    set_store_password: bool

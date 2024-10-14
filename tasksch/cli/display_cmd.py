@@ -10,6 +10,10 @@ from .utils import console, Table
 class DisplayArgs(t.Protocol):
     folder_filter: str
     task_filter: str
+    show_general: bool
+    show_settings: bool
+    show_triggers: bool
+    show_actions: bool
 
 
 def display_command(args: object):
@@ -26,7 +30,7 @@ def display_command(args: object):
                         console.print(
                             f"[green b]TSK:[/green b] [white b]{task.path}[/white b]"
                         )
-                        print_task_definition(task)
+                        print_task_definition(task, args)
 
 
 def yes_no(value: bool) -> str:
@@ -39,7 +43,7 @@ def stringify(value: t.Any) -> str:
     return str(value)
 
 
-def print_task_definition(task: RegisteredTask):
+def print_task_definition(task: RegisteredTask, args: DisplayArgs):
     """
     General Tab
         Name:
@@ -104,10 +108,23 @@ def print_task_definition(task: RegisteredTask):
     table = Table(show_header=False)
     table.add_column("", max_width=30, style="bold bright_white")
     table.add_column("")
-    display_general_tab(table, task)
-    display_settings_tab(table, task)
-    display_triggers(table, task)
-    display_actions(table, task)
+
+    display_all = not any(
+        [args.show_general, args.show_settings, args.show_triggers, args.show_actions]
+    )
+
+    if display_all or args.show_general:
+        display_general_tab(table, task)
+
+    if display_all or args.show_settings:
+        display_settings_tab(table, task)
+
+    if display_all or args.show_triggers:
+        display_triggers(table, task)
+
+    if display_all or args.show_actions:
+        display_actions(table, task)
+
     console.print(table)
 
 
@@ -130,15 +147,27 @@ def display_general_tab(table: Table, task: RegisteredTask):
     #     Security Options:
     #         When running the task, use the follow user account:
     table.add_row("User account", stringify(dtn.principal.user_id))
-    table.add_row("???", stringify(dtn.principal.logon_type.name))
+    table.add_row("Id", stringify(dtn.principal.id))
+    table.add_row("Display Name", stringify(dtn.principal.display_name))
+    table.add_row("Logon Type", stringify(dtn.principal.logon_type.name))
     #         Run only when user is logged in:
+    table.add_row(
+        "Run when user is logged in",
+        yes_no(dtn.principal.state.run_only_when_user_logged_in),
+    )
     #         Run whether user is logged in or not:
-    table.add_row("Run when", "cannot find setting")
+    table.add_row(
+        "Run when logged in or not",
+        yes_no(dtn.principal.state.run_whether_user_is_logged_in_or_not),
+    )
     #         Do not store password:
+    table.add_row(
+        "  Do not store password", yes_no(dtn.principal.state.do_not_store_password)
+    )
     #         Run with highest privileges: bool
     table.add_row(
         "Run with highest priviledges",
-        yes_no(dtn.principal.run_with_highest_privileges),
+        yes_no(dtn.principal.state.run_with_highest_privileges),
     )
     table.add_section()
     table.add_row("Hidden", yes_no(dtn.settings.hidden))

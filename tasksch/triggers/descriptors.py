@@ -19,7 +19,7 @@ class BitwiseField(t.Generic[Instance]):
             raise TaskSchdError("Value must be boolean type.")
 
         current = getattr(obj.com_object, self._com_field)
-
+        print(f"current {self._com_field}: {current} | {self._bitwise_const}")
         if value is True:
             setattr(obj.com_object, self._com_field, current | self._bitwise_const)
         else:

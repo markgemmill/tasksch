@@ -1,5 +1,4 @@
 from datetime import datetime
-import typing as t
 from ..com import ComObject, ComField, DateTimeField, EnumField
 from enum import Enum
 
