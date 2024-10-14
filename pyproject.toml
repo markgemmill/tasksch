@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "tasksch"
-version = "0.2.0"
+version = "0.3.0"
 description = "Python pywin32 Windows Task Scheduler wrapper"
 authors = ["Mark Gemmill <dev@markgemmill.com>"]
 homepage = "https://github.com/markgemmill/tasksch"
