@@ -216,17 +216,21 @@ def display_trigger(table: Table, trigger: TaskTrigger):
     table.add_section()
     table.add_row("[yellow]TRIGGER[/yellow]")
     #     Begin the task: Task Type
-    table.add_row("Trigger type", "????")
+    # TODO: we've only implements scheduled task types
+    table.add_row("Begin task", "On a schedule")
     #     Settings:
     table.add_row("[bright_black]Settings[/bright_black]", "")
     #         Type: enum
     table.add_row("Trigger type", stringify(trigger.type.name))
     #         Start: datetime
     table.add_row("Start", stringify(trigger.start_boundary))
+
+
+
     #     Advanced Settings:
     table.add_row("[bright_black]Advanced[/bright_black]")
     #         Delay task for up to (random delay): e.g. 1 hour
-    table.add_row("Delay task up to", "????")
+    table.add_row("Delay task up to", stringify(trigger.random_delay))
     #         Repeat task every: e.g. 5 minutes
     #             For a duration of: e.g. 1 day
     #         Stop running tasks at end of repetition duraction: bool

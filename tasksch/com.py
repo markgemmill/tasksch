@@ -78,7 +78,7 @@ class DateTimeField(t.Generic[Instance]):
     def __get__(self, instance: ComObject, owner: t.Type[Instance]):
         value = getattr(instance.com_object, self._com_field)
         if not value:
-            print(f"Empty Date: {value} ({type(value)})")
+            # print(f"Empty Date: {value} ({type(value)})")
             return EMPTY_DATETIME
         return parse(value)
 
